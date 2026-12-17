@@ -38,6 +38,16 @@ ADD COLUMN supplier_name VARCHAR(100);
 -- 7. Inspect the table structure
 DESCRIBE inventory_workbench;
 
+-- Increase all Electronics prices by 10%
+UPDATE inventory_workbench
+SET price = ROUND(price * 1.10, 2)
+WHERE category = 'Electronics';
+
+-- Verify the updated prices
+SELECT product_name, category, price
+FROM inventory_workbench
+WHERE category = 'Electronics';
+
 -- 8. Remove the temporary table
 DROP TEMPORARY TABLE inventory_workbench;
 
@@ -60,11 +70,4 @@ SELECT product_name, stock_quantity
 FROM products
 WHERE product_id = 1;
 
--- Increase all Electronics prices by 10%
-UPDATE inventory_workbench
-SET price = price * 1.10
-WHERE category = 'Electronics';
 
-SELECT product_name, category, price
-FROM inventory_workbench
-WHERE category = 'Electronics';
